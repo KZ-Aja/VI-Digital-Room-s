@@ -2,118 +2,315 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808">
-<title>OUR CLASS</title>
+<title>OUR CLASS.</title>
 <style>
-:root{--bg:#080808;--panel:#111;--panel2:#181818;--line:#303030;--text:#f5f5f5;--muted:#aaa;--soft:#d8d8d8}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
-button,input,select{font:inherit}button{cursor:pointer}
-.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:.85rem}.wrap{width:min(1100px,92%);margin:auto}
-header{position:sticky;top:0;z-index:10;background:#090909ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-.top{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px}.brand{font-weight:900;letter-spacing:3px}.top button,.btn,.nav button,.game-btn{border:1px solid var(--line);background:#151515;color:white;padding:10px 14px;border-radius:10px}
-nav{display:flex;gap:8px;overflow:auto;padding:0 0 12px}nav button{white-space:nowrap;font-size:.88rem}
-button:hover{background:#292929}.primary{background:#eee!important;color:#080808!important;border-color:#eee!important;font-weight:700}
-main{padding:28px 0 60px}.hero{padding:32px 0 24px}.eyebrow{letter-spacing:3px;color:#aaa;font-size:.75rem}.hero h1{font-size:clamp(2rem,7vw,4.5rem);line-height:1.02;margin:10px 0}.hero p{max-width:650px;color:#aaa}
-h2{letter-spacing:1px;margin:0 0 14px}h3{margin:0 0 8px}.section{margin:26px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.card{background:linear-gradient(145deg,#151515,#0e0e0e);border:1px solid var(--line);border-radius:16px;padding:18px}
-.card p{color:#aaa;margin:6px 0}.big{font-size:1.4rem;font-weight:800}.tag{display:inline-block;border:1px solid #444;border-radius:99px;padding:3px 9px;color:#bbb;font-size:.75rem}
-input,select{width:100%;background:#080808;color:white;border:1px solid #444;border-radius:10px;padding:12px;margin:7px 0}
-footer{border-top:1px solid var(--line);padding:22px 0;color:#777;text-align:center;font-size:.8rem}
-#login{min-height:100vh;display:grid;place-items:center;padding:20px}.loginbox{width:min(420px,100%);padding:28px;background:#111;border:1px solid #333;border-radius:18px}
-.student{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;margin:5px 0;background:#111;color:white;border:1px solid #333;border-radius:10px;padding:12px}
-.student small{color:#aaa}.student .role{display:none;color:#ddd;margin-top:7px}.student.open .role{display:block}
-iframe{width:100%;border:0;border-radius:12px;min-height:352px}.notice{border-left:3px solid #aaa;padding:10px 14px;background:#151515;color:#bbb}
-.subject button{margin-top:10px}.quiz{margin-top:12px;padding:12px;border:1px solid #333;border-radius:10px}
-.gamearea{margin-top:16px}.gamehead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
-.board{display:grid;gap:5px;margin:16px auto;max-width:420px}.ttt{grid-template-columns:repeat(3,1fr)}.cell{aspect-ratio:1;background:#171717;border:1px solid #444;border-radius:10px;color:white;font-size:clamp(2rem,10vw,3.4rem);font-weight:800}
-.c4{grid-template-columns:repeat(7,1fr);background:#202020;padding:8px;border-radius:12px}.c4 .cell{font-size:1.5rem;border-radius:50%;aspect-ratio:1;background:#080808}
-.memory{grid-template-columns:repeat(4,1fr);max-width:420px}.memory .cell{font-size:1.8rem}
-.ladder{grid-template-columns:repeat(5,1fr);max-width:420px}.ladder .cell{font-size:.9rem;min-height:56px;aspect-ratio:auto;display:grid;place-items:center}
-.ludo{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:420px;margin:15px auto}.piecebox{padding:20px;text-align:center;border:1px solid #444;border-radius:12px}
-.chess{grid-template-columns:repeat(8,1fr);max-width:420px}.chess .cell{border-radius:0;font-size:clamp(1.3rem,6vw,2.3rem);aspect-ratio:1;padding:0}.chess .light{background:#ddd;color:#111}.chess .dark{background:#555;color:white}.selected{outline:3px solid white}
-.status{min-height:28px;color:#ddd;text-align:center}.game-btn{margin:4px}.row{display:flex;gap:8px;flex-wrap:wrap}
-@media(max-width:600px){.top{padding:12px 0}.card{padding:15px}main{padding-top:18px}.hero{padding-top:22px}}
+:root{color-scheme:dark;--bg:#080808;--panel:#151515;--line:#333;--muted:#999;--white:#f5f5f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+.hidden{display:none!important}
+button,input,textarea,select{font:inherit}
+button{padding:11px 15px;border:1px solid #444;border-radius:8px;background:#f5f5f5;color:#080808;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+input,textarea,select{width:100%;padding:12px;background:#222;color:white;border:1px solid #444;border-radius:8px}
+textarea{min-height:90px;resize:vertical}
+#login{min-height:100vh;display:grid;place-items:center;padding:22px}
+.panel{width:100%;max-width:430px;background:#141414;border:1px solid #303030;border-radius:16px;padding:25px}
+h1{letter-spacing:2px}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+#login button{width:100%;margin-top:12px}
+header{padding:17px 5%;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+header p{margin:5px 0 0}
+nav{display:flex;gap:8px;padding:12px 5%;overflow-x:auto;border-bottom:1px solid var(--line)}
+nav button{background:#191919;color:white;white-space:nowrap}
+nav button.active{background:white;color:black}
+main{width:90%;max-width:1000px;margin:28px auto;min-height:65vh}
+section{display:none}
+section.active{display:block}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}
+.student{padding:14px 4px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}
+.student button{padding:7px 10px;font-size:12px}
+.teacher{text-align:center;padding:42px 15px}
+footer{text-align:center;color:#888;padding:25px;border-top:1px solid var(--line)}
+iframe{width:100%;height:352px;border:0;border-radius:12px}
+.tag{display:inline-block;border:1px solid #444;border-radius:30px;padding:5px 9px;color:#bbb;font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions button.secondary,.secondary{background:#191919;color:#fff}
+.notice{border-left:3px solid #aaa;padding:10px 12px;background:#1b1b1b;color:#bbb;font-size:13px;line-height:1.5}
+.lesson{margin-top:12px;padding-top:12px;border-top:1px solid #333}
+#galleryPreview img{max-width:100%;max-height:260px;border-radius:8px;margin:8px}
+.message{padding:10px 0;border-bottom:1px solid #333;overflow-wrap:anywhere}
+.gameboard{display:grid;grid-template-columns:repeat(3, minmax(70px,100px));gap:7px;margin:14px 0}
+.gameboard button{height:78px;font-size:28px;background:#222;color:white;border:1px solid #555}
+.small{font-size:12px;color:#999}
+@media(max-width:500px){header{padding:14px 4%}main{width:92%;margin:20px auto}.card{padding:15px}.student{align-items:flex-start}.student button{white-space:nowrap}}
 </style>
 </head>
 <body>
-<section id="login">
- <div class="loginbox">
-  <div class="eyebrow">WELCOME TO</div><h1 style="letter-spacing:4px;margin:8px 0">OUR CLASS</h1>
-  <p class="muted">Ruang digital untuk kelas kita.</p>
-  <label for="visitor">Nama kamu</label><input id="visitor" maxlength="40" placeholder="Tulis nama..." autocomplete="name">
-  <button class="btn primary" style="width:100%" onclick="enterSite()">MASUK</button>
-  <p class="small muted">Halaman ini belum memakai sistem verifikasi anggota.</p>
- </div>
-</section>
-<div id="app" class="hidden">
-<header><div class="wrap">
- <div class="top"><div class="brand">OUR CLASS</div><button onclick="logout()">KELUAR</button></div>
- <nav>
-  <button onclick="show('home')">HOME</button><button onclick="show('students')">STUDENTS</button><button onclick="show('teacher')">TEACHER</button><button onclick="show('radio')">RADIO</button><button onclick="show('learning')">LEARNING</button><button onclick="show('arcade')">ARCADE</button>
- </nav>
-</div></header>
-<main class="wrap">
-<section id="home" class="page">
- <div class="hero"><div class="eyebrow">A PLACE FOR OUR MEMORIES</div><h1>ONE CLASS.<br>ONE STORY.</h1><p id="welcome"></p></div>
- <div class="grid">
-  <div class="card"><div class="tag">DIRECTORY</div><div class="big">20 Students</div><p>Kenali pengurus dan anggota kelas.</p><button class="btn" onclick="show('students')">BUKA</button></div>
-  <div class="card"><div class="tag">CLASS RADIO</div><div class="big">145-track target</div><p>Playlist Spotify kelas.</p><button class="btn" onclick="show('radio')">DENGARKAN</button></div>
-  <div class="card"><div class="tag">ARCADE</div><div class="big">6 Games</div><p>Mainkan permainan di perangkat ini.</p><button class="btn" onclick="show('arcade')">MAIN</button></div>
- </div>
- <div class="notice section">Chat dan Gallery sedang ditunda untuk penyelesaian keamanan dan penyimpanan bersama.</div>
-</section>
-<section id="students" class="page hidden section"><h2>STUDENT DIRECTORY</h2><p class="muted">Tekan nama untuk melihat jabatan.</p><input id="studentSearch" placeholder="Cari nama murid..." oninput="filterStudents()"><div id="studentList"></div></section>
-<section id="teacher" class="page hidden section"><div class="card"><div class="eyebrow">OUR TEACHER</div><h1 style="font-size:clamp(2rem,8vw,4rem);margin:8px 0">Lasmaria Siagian</h1><div class="tag">QUEEN OF OUR CLASS</div><p style="margin-top:18px">HENTIKAN BUTIR BUTIR 😭</p></div></section>
-<section id="radio" class="page hidden section"><h2>OUR CLASS RADIO</h2><p class="muted">Playlist kelas yang sama. Pastikan playlist Spotify aslinya berisi 145 lagu.</p><iframe title="OUR CLASS RADIO Spotify playlist" src="https://open.spotify.com/embed/playlist/2QhVfJB2JGLsGSNCOyV4kU?utm_source=generator" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><p class="small muted">Catatan: jumlah lagu di embed mengikuti playlist Spotify. Kode ini tidak bisa memaksa Spotify menampilkan 145 lagu jika playlist atau tampilan embed membatasi daftar.</p></section>
-<section id="learning" class="page hidden section"><h2>CLASS LEARNING</h2><p class="muted">Ringkasan awal dan latihan singkat. Materi Agama perlu disesuaikan dengan buku pelajaran kelas.</p><div class="grid" id="subjects"></div></section>
-<section id="arcade" class="page hidden section"><div class="eyebrow">PLAY FAIR. HAVE FUN.</div><h2>OUR CLASS ARCADE</h2><p class="muted">Permainan lokal pada satu perangkat. VS PLAYER berarti bergantian di perangkat yang sama; multiplayer online belum diaktifkan.</p><div class="grid" id="gameMenu"></div><div id="gameArea" class="gamearea hidden"></div></section>
-</main><footer>OUR CLASS • MADE FOR CLASS MEMORIES</footer>
+<div id="login">
+  <div class="panel">
+    <h1>OUR CLASS.</h1>
+    <p class="muted">ONE CLASS. ONE STORY.</p>
+    <label class="small" for="visitorName">Nama kamu</label>
+    <input id="visitorName" maxlength="40" placeholder="Masukkan nama" autocomplete="name">
+    <button id="loginBtn">MASUK</button>
+    <p id="loginStatus" class="muted" aria-live="polite">Demo lokal siap.</p>
+    <p class="small">Versi demo: nama hanya disimpan di perangkat/browser ini.</p>
+  </div>
 </div>
+
+<div id="website" class="hidden">
+<header>
+  <div><b>OUR CLASS.</b><p id="welcome" class="muted"></p></div>
+  <button id="logoutBtn" class="secondary">Keluar</button>
+</header>
+<nav aria-label="Navigasi utama">
+  <button class="active" data-page="home">Home</button>
+  <button data-page="students">Students</button>
+  <button data-page="teacher">Teacher</button>
+  <button data-page="radio">Radio</button>
+  <button data-page="gallery">Gallery</button>
+  <button data-page="chat">Conversation</button>
+  <button data-page="learning">Learning</button>
+  <button data-page="arcade">Arcade</button>
+</nav>
+<main>
+<section id="home" class="active">
+  <div class="card">
+    <p class="muted">WELCOME TO OUR CLASS</p>
+    <h1>Memories. Moments. Together.</h1>
+    <p class="muted">Tempat belajar, berbagi cerita, bermain dan menyimpan kenangan.</p>
+    <span class="tag">CLASS DEMO</span>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>20 Students</h3><p class="muted">Kenali teman sekelas dan jabatan mereka.</p></div>
+    <div class="card"><h3>Class Radio</h3><p class="muted">Playlist untuk menemani hari-hari kelas.</p></div>
+    <div class="card"><h3>Learning</h3><p class="muted">Ringkasan materi dan latihan singkat.</p></div>
+    <div class="card"><h3>Arcade</h3><p class="muted">Permainan sederhana di browser.</p></div>
+  </div>
+  <div class="notice">Catatan demo: login ini hanya gerbang tampilan, bukan sistem keamanan atau verifikasi anggota. Jangan unggah data pribadi atau foto teman tanpa izin.</div>
+</section>
+
+<section id="students">
+  <h2>STUDENT DIRECTORY</h2>
+  <input id="search" placeholder="Cari nama murid..." aria-label="Cari nama murid">
+  <div id="studentList" class="card"></div>
+</section>
+
+<section id="teacher">
+  <div class="card teacher">
+    <p class="muted">OUR CLASS TEACHER</p>
+    <h1>Lasmaria Siagian</h1>
+    <h2>QUEEN OF OUR CLASS</h2>
+    <p class="muted">HENTIKAN BUTIR BUTIR 😭</p>
+  </div>
+</section>
+
+<section id="radio">
+  <h2>OUR CLASS RADIO</h2>
+  <p class="muted">A soundtrack for our memories.</p>
+  <div class="card">
+    <iframe title="OUR CLASS Spotify playlist" src="https://open.spotify.com/embed/playlist/2QhVfJB2JGLsGSNCOyV4kU?utm_source=generator" allow="autoplay;clipboard-write;encrypted-media;fullscreen;picture-in-picture" loading="lazy"></iframe>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>CLASS GALLERY</h2>
+  <div class="card">
+    <p class="muted">Pilih foto untuk melihat pratinjau di perangkat ini. Foto tidak diunggah ke internet dan akan hilang saat halaman ditutup.</p>
+    <input id="photoInput" type="file" accept="image/*" multiple>
+    <div id="galleryPreview"></div>
+  </div>
+</section>
+
+<section id="chat">
+  <h2>CLASS CONVERSATION</h2>
+  <div class="notice">Demo lokal saja: pesan hanya terlihat di browser/perangkat ini. Belum realtime dan tidak dikirim ke teman sekelas.</div>
+  <div class="card">
+    <textarea id="messageInput" maxlength="300" placeholder="Tulis pesan..."></textarea>
+    <div class="actions"><button id="sendMessage">Kirim pesan</button><button id="clearMessages" class="secondary">Hapus pesan demo</button></div>
+    <div id="messageList"></div>
+  </div>
+</section>
+
+<section id="learning">
+  <h2>CLASS LEARNING</h2>
+  <p class="muted">Ringkasan materi untuk belajar. Buka tiap kartu untuk membaca.</p>
+  <div class="card">
+    <h3>Matematika</h3>
+    <details class="lesson"><summary>Unsur-unsur lingkaran</summary><p>Lingkaran memiliki titik pusat, jari-jari (r), diameter (d), busur, tali busur, juring, dan tembereng. Diameter adalah dua kali jari-jari.</p></details>
+    <details class="lesson"><summary>Keliling dan luas lingkaran</summary><p>Keliling: K = 2 × π × r atau π × d. Luas: L = π × r × r. Gunakan π = 22/7 atau 3,14 sesuai angka yang diketahui.</p></details>
+    <details class="lesson"><summary>Debit</summary><p>Debit = volume ÷ waktu. Volume = debit × waktu. Waktu = volume ÷ debit. Samakan satuan sebelum menghitung.</p></details>
+    <details class="lesson"><summary>Konversi waktu dan panjang</summary><p>Waktu: 1 jam = 60 menit, 1 menit = 60 detik, 1 hari = 24 jam. Panjang: 1 km = 1.000 m, 1 m = 100 cm, 1 cm = 10 mm.</p></details>
+  </div>
+  <div class="card">
+    <h3>PKN</h3>
+    <details class="lesson"><summary>Sejarah Proklamasi</summary><p>Proklamasi Kemerdekaan Indonesia dibacakan oleh Soekarno didampingi Mohammad Hatta pada 17 Agustus 1945 di Jakarta. Proklamasi menyatakan kemerdekaan Indonesia.</p></details>
+  </div>
+  <div class="card">
+    <h3>English</h3>
+    <details class="lesson"><summary>Simple Past Tense</summary><p>Simple past digunakan untuk kejadian yang sudah selesai di masa lalu. Pola umum: Subject + Verb 2 + Object. Contoh: “She visited her grandmother yesterday.” Untuk kalimat negatif gunakan did not + Verb 1.</p></details>
+  </div>
+  <div class="card">
+    <h3>PJOK</h3>
+    <details class="lesson"><summary>Kebugaran jasmani</summary><p>Kebugaran jasmani berkaitan dengan kemampuan tubuh melakukan kegiatan sehari-hari. Contoh unsur kebugaran: daya tahan, kekuatan, kelenturan, kecepatan, dan keseimbangan. Lakukan aktivitas sesuai kemampuan dan dengan pemanasan.</p></details>
+    <details class="lesson"><summary>Permainan bola besar</summary><p>Contohnya sepak bola, bola basket, dan bola voli. Setiap permainan memiliki aturan, teknik dasar, kerja sama, dan sikap sportif.</p></details>
+  </div>
+  <div class="card">
+    <h3>Latihan singkat</h3>
+    <p>Keliling lingkaran dengan diameter 14 cm (π = 22/7) adalah...</p>
+    <div class="actions">
+      <button class="secondary quiz" data-answer="22 cm">22 cm</button>
+      <button class="secondary quiz" data-answer="44 cm">44 cm</button>
+      <button class="secondary quiz" data-answer="154 cm">154 cm</button>
+    </div>
+    <p id="quizResult" class="muted" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="arcade">
+  <h2>OUR CLASS ARCADE</h2>
+  <div class="grid">
+    <div class="card"><h3>Tic Tac Toe</h3><p class="muted">Permainan dua pemain pada satu perangkat.</p><div id="gameStatus" class="muted">Giliran X</div><div id="gameBoard" class="gameboard"></div><button id="resetGame" class="secondary">Ulangi permainan</button></div>
+    <div class="card"><h3>Mini challenge</h3><p class="muted">Tebak angka dari 1 sampai 5.</p><input id="guessInput" type="number" min="1" max="5" placeholder="Angka 1–5"><div class="actions"><button id="guessBtn">Tebak</button></div><p id="guessResult" class="muted"></p></div>
+    <div class="card"><h3>Coming next</h3><p class="muted">Chess, Snakes and Ladders, Ludo, Connect Four, dan Memory Match bisa ditambahkan sebagai modul berikutnya.</p></div>
+  </div>
+</section>
+</main>
+<footer>OUR CLASS · MADE FOR OUR MEMORIES</footer>
+</div>
+
 <script>
-const students=[
-["Kanza Ayunda Zahra","Ketua Kelas"],["Muhammad Yoga Febriansyah","Wakil Ketua Kelas"],["Tengku Dea Chairuna","Sekretaris Ketua"],["Aqilla Salsabila","Sekretaris Wakil"],["Nurulia Nurmala","Bendahara Ketua"],["Naysilla Humaira","Seksi Keamanan"],["Syahfika Faiha","Seksi Keindahan"],["Navisyah Hamdani","Seksi Kebersihan"],["Alvaro Putra Anugrah","Anggota Kelas"],["Cherry Asyifa Damuri","Anggota Kelas"],["Ibrahim Azka","Anggota Kelas"],["Muhammad Fidel Arrazaq Yoer","Anggota Kelas"],["Muhammad Firmansyah","Anggota Kelas"],["Muhammad Levi","Anggota Kelas"],["Nazwa Azilia Putri","Anggota Kelas"],["Princess Chelsea Saragih","Anggota Kelas"],["Raffi Duanda","Anggota Kelas"],["Rendra Febriansyah","Anggota Kelas"],["Syaqila Raisya Putri","Anggota Kelas"],["Yulia Ramadhani","Anggota Kelas"]];
-function enterSite(){let n=document.getElementById('visitor').value.trim();if(!n){alert('Isi nama dulu.');return}sessionStorage.setItem('ocName',n);boot()}
-function boot(){let n=sessionStorage.getItem('ocName');if(!n)return;document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('welcome').textContent='Selamat datang, '+n+'. Selamat menikmati ruang kelas kita.';renderStudents();renderSubjects();renderMenu()}
-function logout(){sessionStorage.removeItem('ocName');location.reload()}
-function show(id){document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');if(id==='arcade')document.getElementById('gameArea').classList.add('hidden');window.scrollTo(0,0)}
-function renderStudents(){document.getElementById('studentList').innerHTML=students.map((s,i)=>`<button class="student" onclick="this.classList.toggle('open')"><span><b>${i+1}. ${s[0]}</b><br><small>Tekan untuk melihat jabatan</small><span class="role">${s[1]}</span></span><span>＋</span></button>`).join('')}
-function filterStudents(){let q=document.getElementById('studentSearch').value.toLowerCase();document.querySelectorAll('.student').forEach((e,i)=>e.classList.toggle('hidden',!students[i][0].toLowerCase().includes(q)))}
-const lessons=[
-["Matematika","Unsur lingkaran: titik pusat, jari-jari, diameter, busur, tali busur, juring, tembereng. Luas = π × r². Keliling = 2 × π × r. Debit = volume ÷ waktu.","Jika r = 7 cm, luas lingkaran = 22/7 × 7 × 7 = 154 cm²."],
-["PKN","Proklamasi Kemerdekaan Indonesia dibacakan pada 17 Agustus 1945 oleh Soekarno didampingi Mohammad Hatta. Proklamasi menandai kemerdekaan Indonesia.","Sebutkan tanggal Proklamasi Kemerdekaan Indonesia."],
-["PJOK","Materi kelas 6 dapat mencakup variasi gerak dasar permainan bola, atletik, kebugaran jasmani, senam, aktivitas ritmik, serta kebersihan dan kesehatan diri.","Mengapa pemanasan dilakukan sebelum olahraga?"],
-["Bahasa Inggris","Simple Past Tense untuk kejadian lampau. (+) Subject + Verb 2. (-) Subject + did not + Verb 1. (?) Did + subject + Verb 1?","Ubah: She plays football. menjadi kalimat lampau."],
-["Agama","Materi bagian ini perlu diisi sesuai buku dan kurikulum agama yang digunakan di kelas.","Belum ada kuis sampai materi dari buku tersedia."],
-["Bahasa Indonesia","Pelajari ide pokok, teks narasi, teks eksplanasi, pidato, unsur intrinsik cerita, serta informasi penting dalam bacaan.","Apa yang dimaksud ide pokok?"],
-["SBdP","Seni budaya mencakup seni musik, seni rupa, seni tari, dan prakarya. Kenali unsur, fungsi, bahan, teknik, serta contoh karya.","Sebutkan satu contoh karya seni rupa dua dimensi."]
+"use strict";
+const $ = id => document.getElementById(id);
+const students = [
+["Kanza Ayunda Zahra","Ketua Kelas"],
+["Muhammad Yoga Febriansyah","Wakil Ketua Kelas"],
+["Tengku Dea Chairuna","Sekretaris Ketua"],
+["Aqilla Salsabila","Sekretaris Wakil"],
+["Nurulia Nurmala","Bendahara Ketua"],
+["Nazwa Azilia Putri","Bendahara Wakil"],
+["Naysilla Humaira","Seksi Keamanan"],
+["Syahfika Faiha","Seksi Keindahan"],
+["Navisyah Hamdani","Seksi Kebersihan"],
+["Alvaro Putra Anugrah","Anggota Kelas"],
+["Cherry Asyifa Damuri","Anggota Kelas"],
+["Ibrahim Azka","Anggota Kelas"],
+["Muhammad Fidel Arrazaq Yoer","Anggota Kelas"],
+["Muhammad Firmansyah","Anggota Kelas"],
+["Muhammad Levi","Anggota Kelas"],
+["Princess Chelsea Saragih","Anggota Kelas"],
+["Raffi Duanda","Anggota Kelas"],
+["Rendra Febriansyah","Anggota Kelas"],
+["Syaqila Raisya Putri","Anggota Kelas"],
+["Yulia Ramadhani","Anggota Kelas"]
 ];
-function renderSubjects(){document.getElementById('subjects').innerHTML=lessons.map((l,i)=>`<div class="card subject"><div class="tag">SUBJECT ${i+1}</div><h3>${l[0]}</h3><p>${l[1]}</p><div class="quiz"><b>Latihan</b><p>${l[2]}</p>${i===0?'<button class="btn" onclick="alert(\\'Jawaban: 154 cm².\\')">LIHAT CONTOH JAWABAN</button>':i===1?'<button class="btn" onclick="alert(\\'17 Agustus 1945.\\')">LIHAT JAWABAN</button>':'<span class="small muted">Latihan mandiri</span>'}</div></div>`).join('')}
-const games=['Chess','Snakes & Ladders','Ludo','Tic Tac Toe','Connect Four','Memory Match'];
-function renderMenu(){document.getElementById('gameMenu').innerHTML=games.map((g,i)=>`<div class="card"><div class="tag">GAME 0${i+1}</div><h3>${g}</h3><p>${i===0?'Catur dua pemain':i===1?'Balapan menuju kotak 25':i===2?'Balapan pion sederhana':i===3?'Susun tiga simbol':'Temukan semua pasangan'}</p><button class="btn primary" onclick="startGame(${i})">PLAY</button></div>`).join('')}
-let gameState={};
-function startGame(i){let area=document.getElementById('gameArea');area.classList.remove('hidden');area.innerHTML=`<div class="card"><div class="gamehead"><div><div class="eyebrow">OUR CLASS ARCADE</div><h2>${games[i]}</h2></div><button class="btn" onclick="renderMenu();document.getElementById('gameArea').classList.add('hidden')">BACK</button></div><div class="row"><button class="game-btn primary" onclick="setMode('bot')">VS BOT</button><button class="game-btn" onclick="setMode('player')">VS PLAYER</button><button class="game-btn" onclick="startGame(${i})">RESTART</button></div><div id="gameStatus" class="status">Pilih mode permainan.</div><div id="boardHost"></div></div>`;gameState={id:i,mode:'player'};setMode('player')}
-function setMode(m){gameState.mode=m;gameState.turn=0;gameState.over=false;gameState.board=null;gameState.selected=null;gameState.positions=[0,0];gameState.memory=[];gameState.matches=0;gameState.moves=0;gameState.status='Giliran pemain 1';let s=document.getElementById('gameStatus');if(!s)return;
-if(gameState.id===0)drawChess();if(gameState.id===1)drawLadder();if(gameState.id===2)drawLudo();if(gameState.id===3)initTTT();if(gameState.id===4)initC4();if(gameState.id===5)initMemory()}
-function status(t){let e=document.getElementById('gameStatus');if(e)e.textContent=t}
-function drawChess(){let b=['♜','♞','♝','♛','♚','♝','♞','♜','♟','♟','♟','♟','♟','♟','♟','♟','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','','♙','♙','♙','♙','♙','♙','♙','♙','♖','♘','♗','♕','♔','♗','♘','♖'];gameState.board=b;let h=document.getElementById('boardHost');h.innerHTML='<div class="board chess">'+b.map((p,i)=>`<button class="cell ${(Math.floor(i/8)+i%8)%2?'dark':'light'}" onclick="chessTap(${i})">${p}</button>`).join('')+'</div><p class="small muted">Catur lokal sederhana: pilih bidak lalu kotak tujuan. Validasi aturan gerak lengkap belum tersedia.</p>';status('Putih mulai.')}
-function chessTap(i){if(gameState.over)return;let b=gameState.board;if(gameState.selected===null){if(!b[i])return;gameState.selected=i;drawChessBoard();return}if(gameState.selected===i){gameState.selected=null;drawChessBoard();return}b[i]=b[gameState.selected];b[gameState.selected]='';gameState.selected=null;drawChessBoard();status('Bidak dipindahkan. Giliran lawan.')}
-function drawChessBoard(){let b=gameState.board;document.querySelector('#boardHost .chess').innerHTML=b.map((p,i)=>`<button class="cell ${(Math.floor(i/8)+i%8)%2?'dark':'light'} ${gameState.selected===i?'selected':''}" onclick="chessTap(${i})">${p}</button>`).join('')}
-function drawLadder(){let h=document.getElementById('boardHost');h.innerHTML='<div class="board ladder">'+Array.from({length:25},(_,i)=>`<button class="cell" onclick="ladderRoll()" disabled>${25-i}${gameState.positions.includes(25-i)?' ●':''}</button>`).join('')+'</div><button class="btn primary" onclick="ladderRoll()">LEMPAR DADU</button>';status(`P1: ${gameState.positions[0]} • P2: ${gameState.positions[1]}`)}
-function ladderRoll(){if(gameState.over)return;let p=gameState.turn,d=1+Math.floor(Math.random()*6);gameState.positions[p]=Math.min(25,gameState.positions[p]+d);if(gameState.positions[p]===25){gameState.over=true;status(`Pemain ${p+1} menang!`)}else{status(`Pemain ${p+1} mendapat ${d}. P${p+1}: ${gameState.positions[p]}`);gameState.turn=1-p}drawLadder()}
-function drawLudo(){document.getElementById('boardHost').innerHTML=`<div class="ludo"><div class="piecebox">Pemain 1<br><b id="p0">${gameState.positions[0]}</b></div><div class="piecebox">Pemain 2<br><b id="p1">${gameState.positions[1]}</b></div></div><button class="btn primary" onclick="ludoRoll()">LEMPAR DADU</button><p class="small muted">Versi mini: pion bergerak di jalur 0–30.</p>`;status(`Giliran pemain ${gameState.turn+1}`)}
-function ludoRoll(){if(gameState.over)return;let p=gameState.turn,d=1+Math.floor(Math.random()*6);gameState.positions[p]=Math.min(30,gameState.positions[p]+d);if(gameState.positions[p]===30){gameState.over=true;status(`Pemain ${p+1} menang!`)}else{status(`Pemain ${p+1} mendapat ${d}`);gameState.turn=1-p}drawLudo()}
-function initTTT(){gameState.board=Array(9).fill('');gameState.turn=0;drawTTT();status('Giliran X')}
-function drawTTT(){document.getElementById('boardHost').innerHTML='<div class="board ttt">'+gameState.board.map((v,i)=>`<button class="cell" onclick="tttMove(${i})">${v}</button>`).join('')+'</div>'}
-function tttMove(i){if(gameState.over||gameState.board[i])return;gameState.board[i]=gameState.turn===0?'X':'O';if(checkWin(gameState.board)){gameState.over=true;status((gameState.turn===0?'X':'O')+' menang!')}else if(gameState.board.every(Boolean)){gameState.over=true;status('Seri!')}else{gameState.turn=1-gameState.turn;status('Giliran '+(gameState.turn===0?'X':'O'));if(gameState.mode==='bot'&&gameState.turn===1)setTimeout(()=>{let opts=gameState.board.map((v,i)=>v?null:i).filter(v=>v!==null);if(opts.length){let m=opts[Math.floor(Math.random()*opts.length)];gameState.board[m]='O';if(checkWin(gameState.board)){gameState.over=true;status('BOT menang!')}else if(gameState.board.every(Boolean)){gameState.over=true;status('Seri!')}else status('Giliran X');drawTTT()}},350)}drawTTT()}
-function checkWin(b){return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(a=>a.every(i=>b[i]&&b[i]===b[a[0]]))}
-function initC4(){gameState.board=Array.from({length:6},()=>Array(7).fill(''));drawC4();status('Giliran merah')}
-function drawC4(){document.getElementById('boardHost').innerHTML='<div class="board c4">'+Array.from({length:42},(_,i)=>{let r=Math.floor(i/7),c=i%7;return `<button class="cell" onclick="c4Move(${c})">${gameState.board[r][c]==='R'?'🔴':gameState.board[r][c]==='Y'?'🟡':''}</button>`}).join('')+'</div>'}
-function c4Move(c){if(gameState.over)return;let r=-1;for(let x=5;x>=0;x--)if(!gameState.board[x][c]){r=x;break}if(r<0)return;let mark=gameState.turn===0?'R':'Y';gameState.board[r][c]=mark;if(c4Win(r,c,mark)){gameState.over=true;status(mark==='R'?'Merah menang!':'Kuning menang!')}else{gameState.turn=1-gameState.turn;status('Giliran '+(gameState.turn===0?'merah':'kuning'));if(gameState.mode==='bot'&&gameState.turn===1)setTimeout(()=>{let valid=Array.from({length:7},(_,i)=>i).filter(x=>gameState.board[0][x]==='');if(valid.length){let col=valid[Math.floor(Math.random()*valid.length)];c4Move(col)}},350)}drawC4()}
-function c4Win(r,c,m){for(let [dr,dc] of [[0,1],[1,0],[1,1],[1,-1]]){let n=1;for(let s of [-1,1]){let y=r+dr*s,x=c+dc*s;while(y>=0&&y<6&&x>=0&&x<7&&gameState.board[y][x]===m){n++;y+=dr*s;x+=dc*s}}if(n>=4)return true}return false}
-function initMemory(){let a=['🐱','🐶','🐼','🦊','🐸','🐵','🐧','🐰'];gameState.memory=[...a,...a].sort(()=>Math.random()-.5).map((v,i)=>({v,i,open:false,done:false}));gameState.open=[];gameState.matches=0;drawMemory();status('Temukan semua pasangan.')}
-function drawMemory(){document.getElementById('boardHost').innerHTML='<div class="board memory">'+gameState.memory.map((c,i)=>`<button class="cell" onclick="memoryTap(${i})">${c.done||c.open?c.v:'?'}</button>`).join('')+'</div><p class="small muted">Pasangan ditemukan: '+gameState.matches+'/8</p>'}
-function memoryTap(i){let c=gameState.memory[i];if(c.open||c.done||gameState.open.length===2)return;c.open=true;gameState.open.push(i);drawMemory();if(gameState.open.length===2){let [a,b]=gameState.open;if(gameState.memory[a].v===gameState.memory[b].v){gameState.memory[a].done=gameState.memory[b].done=true;gameState.matches++;gameState.open=[];drawMemory();if(gameState.matches===8)status('Semua pasangan ditemukan! Menang!')}else setTimeout(()=>{gameState.memory[a].open=gameState.memory[b].open=false;gameState.open=[];drawMemory()},800)}}
-if(sessionStorage.getItem('ocName'))boot();
+
+function enterSite(name){
+  $("welcome").textContent = "Welcome, " + name;
+  $("login").classList.add("hidden");
+  $("website").classList.remove("hidden");
+}
+$("loginBtn").addEventListener("click", () => {
+  const name = $("visitorName").value.trim();
+  if(!name){$("loginStatus").textContent="Masukkan nama terlebih dahulu.";return;}
+  if(name.length>40){$("loginStatus").textContent="Nama terlalu panjang.";return;}
+  sessionStorage.setItem("ourClassName",name);
+  enterSite(name);
+});
+$("visitorName").addEventListener("keydown",e=>{if(e.key==="Enter")$("loginBtn").click();});
+$("logoutBtn").addEventListener("click",()=>{
+  sessionStorage.removeItem("ourClassName");
+  $("website").classList.add("hidden");
+  $("login").classList.remove("hidden");
+  $("visitorName").value="";
+  $("loginStatus").textContent="Kamu sudah keluar.";
+});
+const savedName=sessionStorage.getItem("ourClassName");
+if(savedName)enterSite(savedName);
+
+document.querySelectorAll("nav button").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b===btn));
+    document.querySelectorAll("main section").forEach(s=>s.classList.toggle("active",s.id===btn.dataset.page));
+  });
+});
+
+function renderStudents(){
+  const q=$("search").value.trim().toLowerCase();
+  $("studentList").replaceChildren();
+  students.filter(s=>s[0].toLowerCase().includes(q)).forEach(s=>{
+    const row=document.createElement("div");row.className="student";
+    const name=document.createElement("span");name.textContent=s[0];
+    const role=document.createElement("button");role.className="secondary";role.textContent="Lihat jabatan";
+    role.addEventListener("click",()=>{role.textContent=role.textContent==="Lihat jabatan"?s[1]:"Lihat jabatan";});
+    row.append(name,role);$("studentList").append(row);
+  });
+  if(!$("studentList").children.length){const empty=document.createElement("p");empty.className="muted";empty.textContent="Nama tidak ditemukan."; $("studentList").append(empty);}
+}
+$("search").addEventListener("input",renderStudents);renderStudents();
+
+$("photoInput").addEventListener("change",e=>{
+  const holder=$("galleryPreview");holder.replaceChildren();
+  [...e.target.files].slice(0,8).forEach(file=>{
+    if(!file.type.startsWith("image/"))return;
+    const img=document.createElement("img");img.alt=file.name;img.src=URL.createObjectURL(file);holder.append(img);
+  });
+});
+
+function renderMessages(){
+  const messages=JSON.parse(sessionStorage.getItem("ourClassMessages")||"[]");
+  const holder=$("messageList");holder.replaceChildren();
+  messages.forEach(m=>{
+    const div=document.createElement("div");div.className="message";
+    const b=document.createElement("b");b.textContent=m.name+" ";
+    const time=document.createElement("span");time.className="small";time.textContent=m.time;
+    const p=document.createElement("p");p.textContent=m.text;
+    div.append(b,time,p);holder.append(div);
+  });
+}
+$("sendMessage").addEventListener("click",()=>{
+  const text=$("messageInput").value.trim();if(!text)return;
+  const messages=JSON.parse(sessionStorage.getItem("ourClassMessages")||"[]");
+  messages.push({name:sessionStorage.getItem("ourClassName")||"Pengunjung",text,time:new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"})});
+  sessionStorage.setItem("ourClassMessages",JSON.stringify(messages.slice(-30)));
+  $("messageInput").value="";renderMessages();
+});
+$("clearMessages").addEventListener("click",()=>{sessionStorage.removeItem("ourClassMessages");renderMessages();});
+renderMessages();
+
+document.querySelectorAll(".quiz").forEach(btn=>btn.addEventListener("click",()=>{
+  $("quizResult").textContent=btn.dataset.answer==="44 cm"?"Benar! K = π × d = 22/7 × 14 = 44 cm.":"Belum tepat. Coba gunakan rumus K = π × diameter.";
+}));
+
+let board=Array(9).fill(""),turn="X",finished=false;
+function renderBoard(){
+  $("gameBoard").replaceChildren();
+  board.forEach((v,i)=>{
+    const b=document.createElement("button");b.textContent=v;b.setAttribute("aria-label","Kotak "+(i+1));
+    b.addEventListener("click",()=>play(i));$("gameBoard").append(b);
+  });
+  $("gameStatus").textContent=finished?"Permainan selesai. Tekan ulangi untuk bermain lagi.":"Giliran "+turn;
+}
+function play(i){
+  if(board[i]||finished)return;board[i]=turn;
+  const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  if(wins.some(line=>line.every(n=>board[n]===turn))){finished=true;$("gameStatus").textContent=turn+" menang!";}
+  else if(board.every(Boolean)){finished=true;$("gameStatus").textContent="Seri!";}
+  else turn=turn==="X"?"O":"X";
+  renderBoard();
+}
+$("resetGame").addEventListener("click",()=>{board=Array(9).fill("");turn="X";finished=false;renderBoard();});
+renderBoard();
+
+$("guessBtn").addEventListener("click",()=>{
+  const n=Number($("guessInput").value);
+  if(!Number.isInteger(n)||n<1||n>5){$("guessResult").textContent="Masukkan angka 1 sampai 5.";return;}
+  const answer=Math.floor(Math.random()*5)+1;
+  $("guessResult").textContent=n===answer?"Tepat! Angkanya "+answer+".":"Belum tepat. Angka rahasianya "+answer+". Coba lagi!";
+});
 </script>
-</body></html>
+</body>
+</html>
